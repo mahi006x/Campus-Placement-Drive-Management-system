@@ -4,6 +4,25 @@ const Drive = require('../models/Drive');
 const { protect, adminOnly } = require('../middleware/auth');
 const llm = require('../services/llm');
 const { syncDrive, removeDrive } = require('../services/ingest');
+const { normalizeSkills, MAX_SKILL_LENGTH } = require('../utils/skills');
+
+const MAX_REQUIRED_SKILLS = 15;
+
+function validateRequiredSkills(requiredSkills) {
+  if (requiredSkills === undefined) return { valid: true, value: undefined };
+  if (!Array.isArray(requiredSkills)) {
+    return { valid: false, message: 'Required skills must be an array of strings' };
+  }
+  if (requiredSkills.length > MAX_REQUIRED_SKILLS) {
+    return { valid: false, message: `A maximum of ${MAX_REQUIRED_SKILLS} required skills is allowed` };
+  }
+  for (const item of requiredSkills) {
+    if (typeof item !== 'string' || item.trim().length < 1 || item.trim().length > MAX_SKILL_LENGTH) {
+      return { valid: false, message: `Each required skill must be between 1 and ${MAX_SKILL_LENGTH} characters` };
+    }
+  }
+  return { valid: true, value: normalizeSkills(requiredSkills, MAX_REQUIRED_SKILLS) };
+}
 
 /**
  * @route   GET /api/drives
@@ -56,6 +75,7 @@ router.post('/', protect, adminOnly, async (req, res) => {
       driveDate,
       description,
       seatsAvailable,
+      requiredSkills,
     } = req.body;
 
     // Validation
@@ -92,11 +112,17 @@ router.post('/', protect, adminOnly, async (req, res) => {
       return res.status(400).json({ message: 'Please select at least one eligible branch' });
     }
 
+    const skillsCheck = validateRequiredSkills(requiredSkills);
+    if (!skillsCheck.valid) {
+      return res.status(400).json({ message: skillsCheck.message });
+    }
+
     const drive = await Drive.create({
       companyName,
       role,
       packageLPA: Number(packageLPA),
       eligibleBranches,
+      requiredSkills: skillsCheck.value || [],
       minCGPA: Number(minCGPA),
       maxBacklogs: Number(maxBacklogs),
       driveDate: new Date(driveDate),
@@ -133,6 +159,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
       driveDate,
       description,
       seatsAvailable,
+      requiredSkills,
     } = req.body;
 
     const drive = await Drive.findById(req.params.id);
@@ -161,11 +188,19 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
       return res.status(400).json({ message: 'Please select at least one eligible branch' });
     }
 
+    const skillsCheck = validateRequiredSkills(requiredSkills);
+    if (!skillsCheck.valid) {
+      return res.status(400).json({ message: skillsCheck.message });
+    }
+
     // Apply updates (Note: existing registrations are not retroactively invalidated, they remain unchanged)
     drive.companyName = companyName || drive.companyName;
     drive.role = role || drive.role;
     drive.packageLPA = packageLPA !== undefined ? Number(packageLPA) : drive.packageLPA;
     drive.eligibleBranches = eligibleBranches || drive.eligibleBranches;
+    if (skillsCheck.value !== undefined) {
+      drive.requiredSkills = skillsCheck.value;
+    }
     drive.minCGPA = minCGPA !== undefined ? Number(minCGPA) : drive.minCGPA;
     drive.maxBacklogs = maxBacklogs !== undefined ? Number(maxBacklogs) : drive.maxBacklogs;
     drive.driveDate = driveDate ? new Date(driveDate) : drive.driveDate;

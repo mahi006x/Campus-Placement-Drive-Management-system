@@ -154,6 +154,7 @@ const seedData = async (uri = process.env.MONGODB_URI) => {
         role: 'Software Engineer',
         packageLPA: 22.0,
         eligibleBranches: ['CSE', 'ECE'],
+        requiredSkills: ['data structures & algorithms', 'system design', 'python', 'java', 'c++'],
         minCGPA: 8.50,
         maxBacklogs: 0,
         driveDate: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000), // 15 days away
@@ -166,6 +167,7 @@ const seedData = async (uri = process.env.MONGODB_URI) => {
         role: 'Systems Engineer',
         packageLPA: 3.6,
         eligibleBranches: ['CSE', 'ECE', 'MECH', 'EEE', 'CIVIL'],
+        requiredSkills: ['java', 'sql', 'python', 'html', 'css'],
         minCGPA: 6.00,
         maxBacklogs: 2,
         driveDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000), // 5 days away
@@ -178,6 +180,7 @@ const seedData = async (uri = process.env.MONGODB_URI) => {
         role: 'Power Programmer',
         packageLPA: 6.2,
         eligibleBranches: ['CSE', 'ECE', 'EEE'],
+        requiredSkills: ['node', 'java', 'sql', 'rest apis', 'data structures & algorithms'],
         minCGPA: 7.50,
         maxBacklogs: 0,
         driveDate: new Date(Date.now() + 8 * 24 * 60 * 60 * 1000), // 8 days away
@@ -190,6 +193,7 @@ const seedData = async (uri = process.env.MONGODB_URI) => {
         role: 'Project Engineer',
         packageLPA: 6.5,
         eligibleBranches: ['CSE', 'ECE'],
+        requiredSkills: ['react', 'node', 'mongodb', 'sql', 'aws'],
         minCGPA: 7.00,
         maxBacklogs: 1,
         driveDate: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000), // 10 days away
@@ -202,6 +206,7 @@ const seedData = async (uri = process.env.MONGODB_URI) => {
         role: 'Analyst',
         packageLPA: 4.0,
         eligibleBranches: ['CSE', 'ECE', 'EEE'],
+        requiredSkills: ['sql', 'java', 'python', 'communication', 'git'],
         minCGPA: 6.50,
         maxBacklogs: 1,
         driveDate: new Date(Date.now() + 12 * 24 * 60 * 60 * 1000), // 12 days away
@@ -214,6 +219,7 @@ const seedData = async (uri = process.env.MONGODB_URI) => {
         role: 'Software Engineer',
         packageLPA: 4.5,
         eligibleBranches: ['CSE', 'ECE'],
+        requiredSkills: ['javascript', 'react', 'node', 'sql', 'git'],
         minCGPA: 6.50,
         maxBacklogs: 0,
         driveDate: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000), // 4 days away
