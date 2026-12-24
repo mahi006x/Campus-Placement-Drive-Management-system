@@ -49,6 +49,10 @@ function driveToText(drive) {
     `Description: ${drive.description || ''}`,
   ];
 
+  if (Array.isArray(drive.requiredSkills) && drive.requiredSkills.length > 0) {
+    lines.push(`Required Skills: ${drive.requiredSkills.join(', ')}`);
+  }
+
   return lines.join('\n').trim();
 }
 

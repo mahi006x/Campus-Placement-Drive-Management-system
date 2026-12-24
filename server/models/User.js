@@ -38,7 +38,23 @@ const userSchema = new mongoose.Schema({
     type: Number,
     required: function() { return this.role === 'student'; },
     min: [0, 'Backlogs cannot be negative'],
-  }
+  },
+  skills: {
+    type: [String],
+    default: [],
+  },
+  resumeText: {
+    type: String,
+    select: false,
+  },
+  resumeEmbedding: {
+    type: [Number],
+    select: false,
+  },
+  resumeUpdatedAt: {
+    type: Date,
+    default: null,
+  },
 }, {
   timestamps: true
 });

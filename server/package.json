@@ -13,7 +13,8 @@
     "seed": "node scripts/seed.js",
     "ingest": "node scripts/ingest.js",
     "create-index": "node scripts/createVectorIndex.js",
-    "eval": "node eval/run.js"
+    "eval": "node eval/run.js",
+    "test": "jest"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -23,9 +24,12 @@
     "express-rate-limit": "^8.7.6",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.3.1",
-    "pdf-parse": "^2.4.5"
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "jest": "^30.5.2",
     "nodemon": "^3.1.0"
   }
 }

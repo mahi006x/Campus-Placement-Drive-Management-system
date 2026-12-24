@@ -20,6 +20,10 @@ const driveSchema = new mongoose.Schema({
     type: [String],
     required: [true, 'Eligible branches list is required'],
   },
+  requiredSkills: {
+    type: [String],
+    default: [],
+  },
   minCGPA: {
     type: Number,
     required: [true, 'Minimum CGPA requirement is required'],
