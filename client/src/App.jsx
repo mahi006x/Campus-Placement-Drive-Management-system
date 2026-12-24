@@ -8,6 +8,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import Assistant from './pages/Assistant';
 
 // Student Page Modules
 import StudentDashboard from './pages/student/Dashboard';
@@ -43,6 +44,11 @@ const AppContent = () => {
             <Route path="/admin/create" element={<AdminManageDrive />} />
             <Route path="/admin/edit/:id" element={<AdminManageDrive />} />
             <Route path="/admin/registrations/:driveId" element={<AdminDriveRegistrations />} />
+          </Route>
+
+          {/* Shared Authenticated Routes */}
+          <Route element={<ProtectedRoute allowedRoles={['student', 'admin']} />}>
+            <Route path="/assistant" element={<Assistant />} />
           </Route>
 
           {/* Catch-all Redirect */}

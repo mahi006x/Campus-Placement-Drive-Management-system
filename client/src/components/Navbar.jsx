@@ -46,6 +46,9 @@ const Navbar = () => {
               <Link to="/my-registrations" className={linkClass('/my-registrations')}>
                 My Applications
               </Link>
+              <Link to="/assistant" className={linkClass('/assistant')}>
+                Assistant
+              </Link>
             </>
           ) : (
             <>
@@ -54,6 +57,9 @@ const Navbar = () => {
               </Link>
               <Link to="/admin/create" className={linkClass('/admin/create')}>
                 Create Drive
+              </Link>
+              <Link to="/assistant" className={linkClass('/assistant')}>
+                Assistant
               </Link>
             </>
           )}
