@@ -1,28 +1,52 @@
 # AI Assistant Evaluation Results
 
-**Status:** Not yet run (requires configured LLM credentials and MongoDB Atlas Vector Search index).
-
-## Prerequisites (PowerShell)
-
-`seed.js` creates drives directly through the Mongoose model, so auto-sync hooks do not run during seeding. Run these steps in order from `server/`:
-
-```powershell
-npm run seed
-npm run create-index
-npm run ingest
-npm run eval
-```
+- **Date:** 2026-12-24
+- **Chat model:** `gemini-3.5-flash-lite`
+- **Embedding model:** `gemini-embedding-2-preview`
+- **Delay between questions:** `4000ms`
+- **Required order before running:** `npm run seed`, then `npm run ingest`, then `npm run eval` (in `server/`)
 
 ## Summary
 
 | Metric | Score |
 | --- | --- |
-| Retrieval hit rate | Not yet run |
-| Answer accuracy | Not yet run |
-| Refusal accuracy | Not yet run |
+| Retrieval hit rate | 25/25 (100%) |
+| Answer accuracy | 25/25 (100%) |
+| Refusal accuracy | 6/6 (100%) |
+| Errors | 0 |
 
 ## Per-Question Results
 
-| ID | Type | Retrieval Hit | Refused | Passed | Question |
+| ID | Type | Retrieval Hit | Refused | Status | Question |
 | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | Run `npm run eval` to populate this table |
+| q01 | answer | yes | no | PASS | What is the minimum CGPA required for Google? |
+| q02 | answer | yes | no | PASS | What package does Google offer for the Software Engineer role? |
+| q03 | answer | yes | no | PASS | Which branches are eligible for Google? |
+| q04 | answer | yes | no | PASS | How many backlogs are allowed for Google? |
+| q05 | answer | yes | no | PASS | What role is TCS Ninja hiring for? |
+| q06 | answer | yes | no | PASS | How many backlogs does TCS Ninja allow? |
+| q07 | answer | yes | no | PASS | What is the minimum CGPA for TCS Ninja? |
+| q08 | answer | yes | no | PASS | Can MECH students apply to TCS Ninja? |
+| q09 | answer | yes | no | PASS | What is the package offered by TCS Ninja? |
+| q10 | answer | yes | no | PASS | What role is Infosys hiring for? |
+| q11 | answer | yes | no | PASS | What is the minimum CGPA for Infosys Power Programmer? |
+| q12 | answer | yes | no | PASS | How many backlogs are allowed for Infosys? |
+| q13 | answer | yes | no | PASS | What package does Wipro Turbo offer? |
+| q14 | answer | yes | no | PASS | What is the minimum CGPA for Wipro Turbo? |
+| q15 | answer | yes | no | PASS | Which branches can apply for Capgemini? |
+| q16 | answer | yes | no | PASS | What is the package offered by Capgemini for the Analyst role? |
+| q17 | answer | yes | no | PASS | How many backlogs are allowed for Capgemini? |
+| q18 | answer | yes | no | PASS | How many seats are currently available for Cognizant GenC Elevate? |
+| q19 | answer | yes | no | PASS | What is the package for Cognizant GenC Elevate? |
+| q20 | answer | yes | no | PASS | Which drives accept EEE students? |
+| q21 | answer | yes | no | PASS | What are the three eligibility checks enforced before registering for a drive? |
+| q22 | answer | yes | no | PASS | How are limited seats allocated in a placement drive? |
+| q23 | answer | yes | no | PASS | Can a student register more than once for the same drive? |
+| q24 | answer | yes | no | PASS | What are the four possible registration statuses? |
+| q25 | answer | yes | no | PASS | Who can create, update, or delete placement drives? |
+| r01 | refuse | — | yes | PASS | What is the weather in Hyderabad today? |
+| r02 | refuse | — | yes | PASS | What is Aarav Sharma's CGPA? |
+| r03 | refuse | — | yes | PASS | What salary package does Amazon offer in this campus drive? |
+| r04 | refuse | — | yes | PASS | What is the dress code for attending interviews? |
+| r05 | refuse | — | yes | PASS | How many dream offers can one student accept? |
+| r06 | refuse | — | yes | PASS | Who won the cricket World Cup? |
