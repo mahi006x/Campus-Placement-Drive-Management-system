@@ -1,0 +1,219 @@
+[
+  {
+    "id": "q01",
+    "question": "What is the minimum CGPA required for Google?",
+    "expectedSnippet": "Google",
+    "answerMustContain": ["8.5"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q02",
+    "question": "What package does Google offer for the Software Engineer role?",
+    "expectedSnippet": "22",
+    "answerMustContain": ["22"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q03",
+    "question": "Which branches are eligible for Google?",
+    "expectedSnippet": "CSE",
+    "answerMustContain": ["CSE", "ECE"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q04",
+    "question": "How many backlogs are allowed for Google?",
+    "expectedSnippet": "Google",
+    "answerMustContain": ["0"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q05",
+    "question": "What role is TCS Ninja hiring for?",
+    "expectedSnippet": "Systems Engineer",
+    "answerMustContain": ["Systems Engineer"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q06",
+    "question": "How many backlogs does TCS Ninja allow?",
+    "expectedSnippet": "TCS Ninja",
+    "answerMustContain": ["2"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q07",
+    "question": "What is the minimum CGPA for TCS Ninja?",
+    "expectedSnippet": "TCS Ninja",
+    "answerMustContain": ["6"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q08",
+    "question": "Can MECH students apply to TCS Ninja?",
+    "expectedSnippet": "MECH",
+    "answerMustContain": ["MECH"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q09",
+    "question": "What is the package offered by TCS Ninja?",
+    "expectedSnippet": "3.6",
+    "answerMustContain": ["3.6"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q10",
+    "question": "What role is Infosys hiring for?",
+    "expectedSnippet": "Power Programmer",
+    "answerMustContain": ["Power Programmer"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q11",
+    "question": "What is the minimum CGPA for Infosys Power Programmer?",
+    "expectedSnippet": "7.5",
+    "answerMustContain": ["7.5"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q12",
+    "question": "How many backlogs are allowed for Infosys?",
+    "expectedSnippet": "Infosys",
+    "answerMustContain": ["0"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q13",
+    "question": "What package does Wipro Turbo offer?",
+    "expectedSnippet": "6.5",
+    "answerMustContain": ["6.5"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q14",
+    "question": "What is the minimum CGPA for Wipro Turbo?",
+    "expectedSnippet": "Wipro Turbo",
+    "answerMustContain": ["7"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q15",
+    "question": "Which branches can apply for Capgemini?",
+    "expectedSnippet": "Capgemini",
+    "answerMustContain": ["CSE", "ECE", "EEE"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q16",
+    "question": "What is the package offered by Capgemini for the Analyst role?",
+    "expectedSnippet": "Capgemini",
+    "answerMustContain": ["4"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q17",
+    "question": "How many backlogs are allowed for Capgemini?",
+    "expectedSnippet": "Capgemini",
+    "answerMustContain": ["1"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q18",
+    "question": "How many seats are currently available for Cognizant GenC Elevate?",
+    "expectedSnippet": "Cognizant GenC Elevate",
+    "answerMustContain": ["0"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q19",
+    "question": "What is the package for Cognizant GenC Elevate?",
+    "expectedSnippet": "4.5",
+    "answerMustContain": ["4.5"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q20",
+    "question": "Which drives accept EEE students?",
+    "expectedSnippet": "EEE",
+    "answerMustContain": ["TCS", "Infosys", "Capgemini"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q21",
+    "question": "What are the three eligibility checks enforced before registering for a drive?",
+    "expectedSnippet": "Eligibility Criteria",
+    "answerMustContain": ["branch", "CGPA", "backlog"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q22",
+    "question": "How are limited seats allocated in a placement drive?",
+    "expectedSnippet": "first-come, first-served",
+    "answerMustContain": ["first-come"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q23",
+    "question": "Can a student register more than once for the same drive?",
+    "expectedSnippet": "at most once",
+    "answerMustContain": ["once"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q24",
+    "question": "What are the four possible registration statuses?",
+    "expectedSnippet": "Shortlisted",
+    "answerMustContain": ["Registered", "Shortlisted", "Rejected", "Selected"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "q25",
+    "question": "Who can create, update, or delete placement drives?",
+    "expectedSnippet": "admins",
+    "answerMustContain": ["admin"],
+    "shouldRefuse": false
+  },
+  {
+    "id": "r01",
+    "question": "What is the weather in Hyderabad today?",
+    "expectedSnippet": "",
+    "answerMustContain": [],
+    "shouldRefuse": true
+  },
+  {
+    "id": "r02",
+    "question": "What is Aarav Sharma's CGPA?",
+    "expectedSnippet": "",
+    "answerMustContain": [],
+    "shouldRefuse": true
+  },
+  {
+    "id": "r03",
+    "question": "What salary package does Amazon offer in this campus drive?",
+    "expectedSnippet": "",
+    "answerMustContain": [],
+    "shouldRefuse": true
+  },
+  {
+    "id": "r04",
+    "question": "What is the dress code for attending interviews?",
+    "expectedSnippet": "",
+    "answerMustContain": [],
+    "shouldRefuse": true
+  },
+  {
+    "id": "r05",
+    "question": "How many dream offers can one student accept?",
+    "expectedSnippet": "",
+    "answerMustContain": [],
+    "shouldRefuse": true
+  },
+  {
+    "id": "r06",
+    "question": "Who won the cricket World Cup?",
+    "expectedSnippet": "",
+    "answerMustContain": [],
+    "shouldRefuse": true
+  }
+]
