@@ -5,18 +5,75 @@ const Drive = require('../models/Drive');
 const Registration = require('../models/Registration');
 const KnowledgeChunk = require('../models/KnowledgeChunk');
 
-const seedData = async (uri = process.env.MONGODB_URI) => {
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/**
+ * Extract all hostnames from a mongodb:// or mongodb+srv:// URI.
+ * Supports multi-host seedlist URIs and IPv6 literals like [::1]:27017.
+ * @param {string} uri
+ * @returns {string[] | null} Lowercased hostnames, or null if URI cannot be parsed
+ */
+function parseMongoHosts(uri) {
+  if (typeof uri !== 'string') return null;
+  const trimmed = uri.trim();
+  const match = /^mongodb(?:\+srv)?:\/\/([^/?#]+)/i.exec(trimmed);
+  if (!match) return null;
+
+  let authority = match[1];
+  const atIndex = authority.lastIndexOf('@');
+  if (atIndex !== -1) {
+    authority = authority.slice(atIndex + 1);
+  }
+
+  const rawHosts = authority.split(',').map((part) => part.trim()).filter(Boolean);
+  if (rawHosts.length === 0) return null;
+
+  const hosts = [];
+  for (const entry of rawHosts) {
+    if (entry.startsWith('[')) {
+      const endBracket = entry.indexOf(']');
+      if (endBracket === -1) return null;
+      hosts.push(entry.slice(0, endBracket + 1).toLowerCase());
+    } else {
+      const colonIndex = entry.indexOf(':');
+      const host = (colonIndex === -1 ? entry : entry.slice(0, colonIndex)).toLowerCase();
+      if (!host) return null;
+      hosts.push(host);
+    }
+  }
+
+  return hosts;
+}
+
+/**
+ * Refuse seeding unless ALLOW_SEED=true whenever the URI uses mongodb+srv://
+ * or ANY host in the URI is not localhost, 127.0.0.1, or [::1].
+ * Fails closed on unparseable URIs.
+ * @param {string} uri
+ * @param {string} [allowSeed=process.env.ALLOW_SEED]
+ */
+function assertSafeToSeed(uri, allowSeed = process.env.ALLOW_SEED) {
   if (!uri) {
     throw new Error('MONGODB_URI is not set.');
   }
 
-  // Safety guard: refuse to wipe a remote Atlas SRV database unless explicitly allowed
-  if (uri.startsWith('mongodb+srv://') && process.env.ALLOW_SEED !== 'true') {
+  if (allowSeed === 'true') {
+    return;
+  }
+
+  const isSrv = uri.trim().toLowerCase().startsWith('mongodb+srv://');
+  const hosts = parseMongoHosts(uri);
+  if (isSrv || !hosts || hosts.some((host) => !LOCAL_HOSTS.has(host))) {
     throw new Error(
-      'Refusing to seed an mongodb+srv:// database without ALLOW_SEED=true. ' +
-      'This script deletes all users, drives, and registrations.'
+      'Refusing to seed a non-local MongoDB database without ALLOW_SEED=true. ' +
+      'This script deletes all users, drives, registrations, and knowledge chunks.'
     );
   }
+}
+
+const seedData = async (uri = process.env.MONGODB_URI) => {
+  // Safety guard: refuse to wipe any remote database unless explicitly allowed
+  assertSafeToSeed(uri);
 
   let openedConnection = false;
 
@@ -178,7 +235,7 @@ const seedData = async (uri = process.env.MONGODB_URI) => {
   }
 };
 
-module.exports = { seedData };
+module.exports = { seedData, parseMongoHosts, assertSafeToSeed };
 
 if (require.main === module) {
   dotenv.config();
