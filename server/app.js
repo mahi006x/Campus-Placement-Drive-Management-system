@@ -40,6 +40,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/drives', require('./routes/drives'));
 app.use('/api/registrations', require('./routes/registrations'));
+app.use('/api/assistant', require('./routes/assistant'));
 
 // Route not found fallback
 app.use((req, res, next) => {

@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 const Drive = require('../models/Drive');
 const { protect, adminOnly } = require('../middleware/auth');
+const llm = require('../services/llm');
+const { syncDrive, removeDrive } = require('../services/ingest');
 
 /**
  * @route   GET /api/drives
@@ -103,6 +105,10 @@ router.post('/', protect, adminOnly, async (req, res) => {
       createdBy: req.user._id,
     });
 
+    if (llm.isConfigured()) {
+      syncDrive(drive).catch((e) => console.error('Drive sync error:', e.message));
+    }
+
     return res.status(201).json(drive);
   } catch (error) {
     console.error('Create drive error:', error.message);
@@ -167,6 +173,11 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
     drive.seatsAvailable = seatsAvailable !== undefined ? Number(seatsAvailable) : drive.seatsAvailable;
 
     const updatedDrive = await drive.save();
+
+    if (llm.isConfigured()) {
+      syncDrive(updatedDrive).catch((e) => console.error('Drive sync error:', e.message));
+    }
+
     return res.json(updatedDrive);
   } catch (error) {
     console.error('Update drive error:', error.message);
@@ -186,7 +197,13 @@ router.delete('/:id', protect, adminOnly, async (req, res) => {
       return res.status(404).json({ message: 'Placement drive not found' });
     }
 
+    const driveId = drive._id;
     await drive.deleteOne();
+
+    if (llm.isConfigured()) {
+      removeDrive(driveId).catch((e) => console.error('Drive sync removal error:', e.message));
+    }
+
     return res.json({ message: 'Placement drive deleted successfully' });
   } catch (error) {
     console.error('Delete drive error:', error.message);

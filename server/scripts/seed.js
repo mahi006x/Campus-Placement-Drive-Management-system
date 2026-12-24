@@ -3,6 +3,7 @@ const dotenv = require('dotenv');
 const User = require('../models/User');
 const Drive = require('../models/Drive');
 const Registration = require('../models/Registration');
+const KnowledgeChunk = require('../models/KnowledgeChunk');
 
 const seedData = async (uri = process.env.MONGODB_URI) => {
   if (!uri) {
@@ -33,6 +34,7 @@ const seedData = async (uri = process.env.MONGODB_URI) => {
     await User.deleteMany({});
     await Drive.deleteMany({});
     await Registration.deleteMany({});
+    await KnowledgeChunk.deleteMany({});
     console.log('Collections cleared.');
 
     // Seed Admin
