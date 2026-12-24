@@ -4,15 +4,29 @@ const User = require('../models/User');
 const Drive = require('../models/Drive');
 const Registration = require('../models/Registration');
 
-// Load environment variables
-dotenv.config();
+const seedData = async (uri = process.env.MONGODB_URI) => {
+  if (!uri) {
+    throw new Error('MONGODB_URI is not set.');
+  }
 
-const seedData = async () => {
+  // Safety guard: refuse to wipe a remote Atlas SRV database unless explicitly allowed
+  if (uri.startsWith('mongodb+srv://') && process.env.ALLOW_SEED !== 'true') {
+    throw new Error(
+      'Refusing to seed an mongodb+srv:// database without ALLOW_SEED=true. ' +
+      'This script deletes all users, drives, and registrations.'
+    );
+  }
+
+  let openedConnection = false;
+
   try {
-    // Connect to database
-    console.log('Connecting to database for seeding...');
-    await mongoose.connect(process.env.MONGODB_URI);
-    console.log('Database connected successfully.');
+    // Reuse an existing Mongoose connection when imported by tests/E2E
+    if (mongoose.connection.readyState === 0) {
+      console.log('Connecting to database for seeding...');
+      await mongoose.connect(uri);
+      openedConnection = true;
+      console.log('Database connected successfully.');
+    }
 
     // Clear existing records
     console.log('Clearing old collections...');
@@ -154,11 +168,22 @@ const seedData = async () => {
     console.log(`Created ${seededDrives.length} placement drives.`);
 
     console.log('Database seeding successfully finished!');
-    process.exit(0);
-  } catch (error) {
-    console.error('Error seeding database:', error.message);
-    process.exit(1);
+    return { admin, students, drives: seededDrives };
+  } finally {
+    if (openedConnection && mongoose.connection.readyState !== 0) {
+      await mongoose.disconnect();
+    }
   }
 };
 
-seedData();
+module.exports = { seedData };
+
+if (require.main === module) {
+  dotenv.config();
+  seedData()
+    .then(() => process.exit(0))
+    .catch((error) => {
+      console.error('Error seeding database:', error.message);
+      process.exit(1);
+    });
+}
