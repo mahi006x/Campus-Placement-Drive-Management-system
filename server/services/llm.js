@@ -1,4 +1,25 @@
 const REQUEST_TIMEOUT_MS = 20000;
+const MAX_ATTEMPTS = 5;
+const INITIAL_BACKOFF_MS = 2000;
+const RETRYABLE_STATUSES = new Set([429, 503]);
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function parseRetryAfterMs(headerValue) {
+  if (!headerValue) return null;
+  const trimmed = String(headerValue).trim();
+  const seconds = Number(trimmed);
+  if (Number.isFinite(seconds) && seconds >= 0) {
+    return Math.ceil(seconds * 1000);
+  }
+  const dateMs = Date.parse(trimmed);
+  if (!Number.isNaN(dateMs)) {
+    return Math.max(0, dateMs - Date.now());
+  }
+  return null;
+}
 
 function getConfig() {
   const baseUrl = (process.env.LLM_BASE_URL || '').trim().replace(/\/+$/, '');
@@ -20,34 +41,51 @@ async function requestJson(endpoint, body) {
     throw new Error('LLM provider is not configured');
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  let lastError;
 
-  try {
-    const response = await fetch(`${baseUrl}${endpoint}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify(body),
-      signal: controller.signal,
-    });
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-    if (!response.ok) {
-      throw new Error(`LLM request failed with HTTP status ${response.status}`);
+    try {
+      const response = await fetch(`${baseUrl}${endpoint}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        const status = response.status;
+        if (RETRYABLE_STATUSES.has(status) && attempt < MAX_ATTEMPTS) {
+          const retryAfterMs = parseRetryAfterMs(response.headers?.get('retry-after'));
+          const backoffMs = INITIAL_BACKOFF_MS * (2 ** (attempt - 1));
+          const delayMs = retryAfterMs !== null ? retryAfterMs : backoffMs;
+          console.warn(`LLM HTTP ${status} on attempt ${attempt}/${MAX_ATTEMPTS}; retrying in ${delayMs}ms`);
+          await sleep(delayMs);
+          continue;
+        }
+        throw new Error(`LLM request failed with HTTP status ${status}`);
+      }
+
+      return await response.json();
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        lastError = new Error(`LLM request timed out after ${REQUEST_TIMEOUT_MS}ms`);
+      } else {
+        // Never include API keys or raw upstream response bodies in errors
+        lastError = new Error(error.message || 'LLM request failed');
+      }
+      throw lastError;
+    } finally {
+      clearTimeout(timeout);
     }
-
-    return await response.json();
-  } catch (error) {
-    if (error.name === 'AbortError') {
-      throw new Error(`LLM request timed out after ${REQUEST_TIMEOUT_MS}ms`);
-    }
-    // Never include API keys or raw upstream response bodies in errors
-    throw new Error(error.message || 'LLM request failed');
-  } finally {
-    clearTimeout(timeout);
   }
+
+  throw lastError || new Error('LLM request failed after retries');
 }
 
 /**

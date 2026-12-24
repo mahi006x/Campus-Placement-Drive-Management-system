@@ -116,13 +116,23 @@ async function answerQuestion(question, { user } = {}) {
     { role: 'user', content: `Passages:\n\n${numberedPassages}\n\nQuestion: ${question}` },
   ]);
 
-  const sources = enrichedChunks.map((chunk, index) => ({
+  const allSources = enrichedChunks.map((chunk, index) => ({
     id: index + 1,
     title: chunk.title,
     sourceType: chunk.sourceType,
     sourceId: chunk.sourceId,
     score: Number((chunk.score || 0).toFixed(4)),
   }));
+
+  const isRefusal = answer.toLowerCase().includes(REFUSAL_MESSAGE.toLowerCase());
+  const citedIds = new Set();
+  if (!isRefusal) {
+    const matches = answer.matchAll(/\[(\d+)\]/g);
+    for (const match of matches) {
+      citedIds.add(Number(match[1]));
+    }
+  }
+  const sources = isRefusal ? [] : allSources.filter((src) => citedIds.has(src.id));
 
   return {
     answer,
