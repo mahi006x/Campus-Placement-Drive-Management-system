@@ -14,6 +14,7 @@ import Assistant from './pages/Assistant';
 import StudentDashboard from './pages/student/Dashboard';
 import StudentDriveDetails from './pages/student/DriveDetails';
 import StudentRegistrations from './pages/student/MyRegistrations';
+import StudentProfile from './pages/student/Profile';
 
 // Admin Page Modules
 import AdminDashboard from './pages/admin/Dashboard';
@@ -36,6 +37,7 @@ const AppContent = () => {
             <Route path="/dashboard" element={<StudentDashboard />} />
             <Route path="/drive/:id" element={<StudentDriveDetails />} />
             <Route path="/my-registrations" element={<StudentRegistrations />} />
+            <Route path="/profile" element={<StudentProfile />} />
           </Route>
 
           {/* Admin Role Routes */}

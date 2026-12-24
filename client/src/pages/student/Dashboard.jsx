@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 
 const Dashboard = () => {
   const { user } = useAuth();
   const [drives, setDrives] = useState([]);
+  const [matchesByDrive, setMatchesByDrive] = useState({});
+  const [hasResume, setHasResume] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const navigate = useNavigate();
@@ -14,8 +16,18 @@ const Dashboard = () => {
     const fetchDrives = async (showSpinner = true) => {
       try {
         if (showSpinner) setLoading(true);
-        const response = await axios.get(`${import.meta.env.VITE_API_URL}/drives`);
-        setDrives(response.data);
+        const [drivesRes, matchesRes] = await Promise.all([
+          axios.get(`${import.meta.env.VITE_API_URL}/drives`),
+          axios.get(`${import.meta.env.VITE_API_URL}/matches/me`).catch(() => ({ data: [] })),
+        ]);
+        setDrives(drivesRes.data);
+        const matchList = Array.isArray(matchesRes.data) ? matchesRes.data : [];
+        setHasResume(matchList.length > 0);
+        const lookup = {};
+        for (const item of matchList) {
+          lookup[item.driveId] = item;
+        }
+        setMatchesByDrive(lookup);
       } catch (err) {
         setError(err.response?.data?.message || 'Failed to load placement drives');
       } finally {
@@ -160,6 +172,30 @@ const Dashboard = () => {
                   <p className="text-xl font-extrabold text-orange-500 mt-2">
                     {drive.packageLPA.toFixed(1)} <span className="text-xs font-normal text-slate-500">LPA</span>
                   </p>
+
+                  <div className="mt-3">
+                    {hasResume && matchesByDrive[drive._id] ? (
+                      <span
+                        className={`inline-block text-[11px] font-bold px-2.5 py-1 rounded-full border ${
+                          matchesByDrive[drive._id].matchPercent >= 70
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : matchesByDrive[drive._id].matchPercent >= 40
+                            ? 'bg-amber-50 text-amber-700 border-amber-200'
+                            : 'bg-slate-100 text-slate-600 border-slate-200'
+                        }`}
+                      >
+                        {matchesByDrive[drive._id].matchPercent}% match
+                      </span>
+                    ) : (
+                      <Link
+                        to="/profile"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-[11px] font-semibold text-orange-600 hover:underline"
+                      >
+                        Upload resume to see your match
+                      </Link>
+                    )}
+                  </div>
 
                   <p className="text-sm text-slate-500 font-medium mt-4 line-clamp-2 leading-relaxed">
                     {drive.description}

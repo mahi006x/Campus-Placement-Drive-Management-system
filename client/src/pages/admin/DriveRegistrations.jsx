@@ -6,6 +6,9 @@ const DriveRegistrations = () => {
   const { driveId } = useParams();
   const [drive, setDrive] = useState(null);
   const [registrations, setRegistrations] = useState([]);
+  const [matchesByReg, setMatchesByReg] = useState({});
+  const [sortBy, setSortBy] = useState('match'); // 'match' | 'date'
+  const [expandedRow, setExpandedRow] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   
@@ -26,13 +29,21 @@ const DriveRegistrations = () => {
       if (cgpaFilter) queryParams.push(`minCGPA=${cgpaFilter}`);
       const queryString = queryParams.length > 0 ? `?${queryParams.join('&')}` : '';
 
-      const [driveRes, regRes] = await Promise.all([
+      const [driveRes, regRes, matchRes] = await Promise.all([
         axios.get(`${import.meta.env.VITE_API_URL}/drives/${driveId}`),
         axios.get(`${import.meta.env.VITE_API_URL}/registrations/drive/${driveId}${queryString}`),
+        axios.get(`${import.meta.env.VITE_API_URL}/matches/drive/${driveId}`).catch(() => ({ data: [] })),
       ]);
 
       setDrive(driveRes.data);
       setRegistrations(regRes.data);
+      const lookup = {};
+      if (Array.isArray(matchRes.data)) {
+        for (const item of matchRes.data) {
+          lookup[item.registrationId] = item;
+        }
+      }
+      setMatchesByReg(lookup);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch applicants');
     } finally {
@@ -72,6 +83,15 @@ const DriveRegistrations = () => {
         return 'text-slate-600 border border-slate-200 bg-slate-100';
     }
   };
+
+  const sortedRegistrations = [...registrations].sort((a, b) => {
+    if (sortBy === 'match') {
+      const scoreA = matchesByReg[a._id]?.matchPercent ?? -1;
+      const scoreB = matchesByReg[b._id]?.matchPercent ?? -1;
+      if (scoreB !== scoreA) return scoreB - scoreA;
+    }
+    return new Date(b.registeredAt || 0) - new Date(a.registeredAt || 0);
+  });
 
   if (loading && !drive) {
     return (
@@ -131,6 +151,14 @@ const DriveRegistrations = () => {
         </div>
 
         <button
+          type="button"
+          onClick={() => setSortBy(sortBy === 'match' ? 'date' : 'match')}
+          className="w-full md:w-auto px-5 py-2.5 border border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100 rounded-xl text-sm font-semibold transition-colors duration-200"
+        >
+          Sort: {sortBy === 'match' ? 'Match % ↓' : 'Reg Date ↓'}
+        </button>
+
+        <button
           onClick={() => {
             setBranchFilter('');
             setCgpaFilter('');
@@ -163,15 +191,20 @@ const DriveRegistrations = () => {
                   <th className="px-6 py-4">Branch</th>
                   <th className="px-6 py-4 text-center">CGPA</th>
                   <th className="px-6 py-4 text-center">Backlogs</th>
+                  <th className="px-6 py-4">Match %</th>
                   <th className="px-6 py-4 text-right">Application Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm text-slate-700">
-                {registrations.map((reg) => {
+                {sortedRegistrations.map((reg) => {
                   const student = reg.userId;
                   if (!student) return null;
+                  const match = matchesByReg[reg._id];
+                  const matchPct = match ? match.matchPercent : null;
+                  const isExpanded = expandedRow === reg._id;
                   return (
-                    <tr key={reg._id} className="hover:bg-slate-50/50 transition-all duration-200">
+                    <React.Fragment key={reg._id}>
+                    <tr className="hover:bg-slate-50/50 transition-all duration-200">
                       <td className="px-6 py-4 font-bold text-slate-900">{student.name}</td>
                       <td className="px-6 py-4 text-slate-500 font-medium">{student.email}</td>
                       <td className="px-6 py-4">
@@ -184,6 +217,34 @@ const DriveRegistrations = () => {
                         <span className={student.backlogs > 0 ? 'text-amber-600' : 'text-emerald-600'}>
                           {student.backlogs}
                         </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        {matchPct !== null ? (
+                          <button
+                            type="button"
+                            onClick={() => setExpandedRow(isExpanded ? null : reg._id)}
+                            className="flex items-center gap-2 text-left group"
+                            title="Click to toggle skill breakdown"
+                          >
+                            <div className="w-20 h-2 bg-slate-200 rounded-full overflow-hidden">
+                              <div
+                                className={`h-full rounded-full ${
+                                  matchPct >= 70
+                                    ? 'bg-emerald-500'
+                                    : matchPct >= 40
+                                    ? 'bg-amber-500'
+                                    : 'bg-slate-400'
+                                }`}
+                                style={{ width: `${matchPct}%` }}
+                              />
+                            </div>
+                            <span className="text-xs font-bold text-slate-700 group-hover:text-orange-600">
+                              {matchPct}%
+                            </span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400">—</span>
+                        )}
                       </td>
                       <td className="px-6 py-4 text-right">
                         <select
@@ -198,6 +259,27 @@ const DriveRegistrations = () => {
                         </select>
                       </td>
                     </tr>
+                    {isExpanded && match && (
+                      <tr className="bg-slate-50/70">
+                        <td colSpan={7} className="px-6 py-3 text-xs">
+                          <div className="flex flex-wrap gap-6">
+                            <div>
+                              <span className="font-bold text-emerald-700 mr-2">Matched:</span>
+                              <span className="text-slate-700">
+                                {match.matchedSkills.length > 0 ? match.matchedSkills.join(', ') : 'None'}
+                              </span>
+                            </div>
+                            <div>
+                              <span className="font-bold text-amber-700 mr-2">Missing:</span>
+                              <span className="text-slate-700">
+                                {match.missingSkills.length > 0 ? match.missingSkills.join(', ') : 'None'}
+                              </span>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                    </React.Fragment>
                   );
                 })}
               </tbody>

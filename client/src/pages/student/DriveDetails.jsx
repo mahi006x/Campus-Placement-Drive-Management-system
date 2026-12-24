@@ -9,6 +9,7 @@ const DriveDetails = () => {
   
   const [drive, setDrive] = useState(null);
   const [registered, setRegistered] = useState(false);
+  const [matchInfo, setMatchInfo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [registerError, setRegisterError] = useState('');
@@ -19,9 +20,10 @@ const DriveDetails = () => {
       setLoading(true);
       setError('');
       
-      const [driveRes, regRes] = await Promise.all([
+      const [driveRes, regRes, matchesRes] = await Promise.all([
         axios.get(`${import.meta.env.VITE_API_URL}/drives/${id}`),
         axios.get(`${import.meta.env.VITE_API_URL}/registrations/my-registrations`),
+        axios.get(`${import.meta.env.VITE_API_URL}/matches/me`).catch(() => ({ data: [] })),
       ]);
       
       setDrive(driveRes.data);
@@ -29,6 +31,8 @@ const DriveDetails = () => {
         (reg) => reg.driveId?._id === id || reg.driveId === id
       );
       setRegistered(alreadyApplied);
+      const matchList = Array.isArray(matchesRes.data) ? matchesRes.data : [];
+      setMatchInfo(matchList.find((m) => m.driveId === id) || null);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to retrieve details');
     } finally {
@@ -175,6 +179,50 @@ const DriveDetails = () => {
             {drive.description}
           </p>
         </div>
+
+        {/* Skills match panel */}
+        {matchInfo && (matchInfo.matchedSkills.length > 0 || matchInfo.missingSkills.length > 0) && (
+          <div className="mx-8 mb-8 p-6 bg-white rounded-xl border border-slate-200">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Skills you have / Skills to improve
+              </h3>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+                {matchInfo.matchPercent}% match
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div>
+                <span className="block font-bold text-emerald-700 mb-2">Skills you have</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {matchInfo.matchedSkills.length > 0 ? (
+                    matchInfo.matchedSkills.map((skill) => (
+                      <span key={skill} className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">
+                        {skill}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-slate-400">None matched yet</span>
+                  )}
+                </div>
+              </div>
+              <div>
+                <span className="block font-bold text-amber-700 mb-2">Skills to improve</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {matchInfo.missingSkills.length > 0 ? (
+                    matchInfo.missingSkills.map((skill) => (
+                      <span key={skill} className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-semibold">
+                        {skill}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-emerald-600 font-semibold">All required skills matched!</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Eligibility Checkbox Box */}
         <div className="mx-8 mb-8 p-6 bg-slate-50/50 rounded-xl border border-slate-200">

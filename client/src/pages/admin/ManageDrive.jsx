@@ -17,7 +17,9 @@ const ManageDrive = () => {
     driveDate: '',
     description: '',
     seatsAvailable: '30',
+    requiredSkills: [],
   });
+  const [skillInput, setSkillInput] = useState('');
 
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -48,6 +50,7 @@ const ManageDrive = () => {
             driveDate: formattedDate,
             description: drive.description,
             seatsAvailable: drive.seatsAvailable.toString(),
+            requiredSkills: Array.isArray(drive.requiredSkills) ? drive.requiredSkills : [],
           });
         } catch (err) {
           setError(err.response?.data?.message || 'Failed to fetch drive details for editing');
@@ -79,6 +82,34 @@ const ManageDrive = () => {
         eligibleBranches: [...currentBranches, branch],
       });
     }
+  };
+
+  const handleAddSkill = () => {
+    const cleaned = skillInput.trim().toLowerCase();
+    if (!cleaned) return;
+    if (cleaned.length > 40) {
+      setError('Each required skill must be 40 characters or fewer');
+      return;
+    }
+    if (formData.requiredSkills.length >= 15) {
+      setError('A maximum of 15 required skills is allowed');
+      return;
+    }
+    if (!formData.requiredSkills.includes(cleaned)) {
+      setFormData({
+        ...formData,
+        requiredSkills: [...formData.requiredSkills, cleaned],
+      });
+    }
+    setSkillInput('');
+    setError('');
+  };
+
+  const handleRemoveSkill = (skillToRemove) => {
+    setFormData({
+      ...formData,
+      requiredSkills: formData.requiredSkills.filter((s) => s !== skillToRemove),
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -151,6 +182,7 @@ const ManageDrive = () => {
         driveDate: new Date(driveDate),
         description,
         seatsAvailable: parsedSeats,
+        requiredSkills: formData.requiredSkills,
       };
 
       if (isEditMode) {
@@ -170,7 +202,9 @@ const ManageDrive = () => {
           driveDate: '',
           description: '',
           seatsAvailable: '30',
+          requiredSkills: [],
         });
+        setSkillInput('');
       }
 
       setTimeout(() => {
@@ -378,6 +412,53 @@ const ManageDrive = () => {
                     </div>
                   );
                 })}
+              </div>
+            </div>
+
+            {/* Required Skills tag input */}
+            <div className="mt-6">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                Required Skills (Optional, max 15)
+              </label>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {formData.requiredSkills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 bg-orange-50 border border-orange-200 text-orange-700 rounded-full text-xs font-semibold"
+                  >
+                    <span>{skill}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveSkill(skill)}
+                      className="text-orange-500 hover:text-red-600 font-bold leading-none"
+                      aria-label={`Remove ${skill}`}
+                    >
+                      &times;
+                    </button>
+                  </span>
+                ))}
+              </div>
+              <div className="flex gap-3">
+                <input
+                  type="text"
+                  value={skillInput}
+                  onChange={(e) => setSkillInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ',') {
+                      e.preventDefault();
+                      handleAddSkill();
+                    }
+                  }}
+                  placeholder="Type a skill and press Enter or comma (e.g. react, sql)"
+                  className="flex-1 bg-white border border-slate-300 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleAddSkill}
+                  className="px-4 py-2.5 border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-xl text-sm font-semibold transition-colors"
+                >
+                  Add
+                </button>
               </div>
             </div>
           </div>
