@@ -4,6 +4,9 @@
   "description": "Backend server for Campus Placement Drive Management System",
   "main": "index.js",
   "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
