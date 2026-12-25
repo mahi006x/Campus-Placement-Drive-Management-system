@@ -1,7 +1,7 @@
 const Drive = require('../models/Drive');
 const llm = require('./llm');
 const { retrieveChunks } = require('./retrieve');
-const { checkEligibility } = require('../utils/eligibility');
+const eligibilityClient = require('./eligibilityClient');
 
 const REFUSAL_MESSAGE = "I don't have that information in the placement data I can see. Please contact your placement coordinator.";
 
@@ -67,7 +67,10 @@ async function answerQuestion(question, { user } = {}) {
       ];
 
       if (user && user.role === 'student') {
-        const result = checkEligibility(user, drive);
+        const result = await eligibilityClient.checkEligibility(user, drive, {
+          studentId: user._id ? String(user._id) : undefined,
+          driveId: drive._id ? String(drive._id) : undefined,
+        });
         if (result.eligible) {
           liveLines.push("The asking student's eligibility for this drive: eligible");
         } else {

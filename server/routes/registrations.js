@@ -4,7 +4,7 @@ const Registration = require('../models/Registration');
 const Drive = require('../models/Drive');
 const User = require('../models/User');
 const { protect, adminOnly } = require('../middleware/auth');
-const { checkEligibility } = require('../utils/eligibility');
+const eligibilityClient = require('../services/eligibilityClient');
 
 /**
  * @route   POST /api/registrations
@@ -38,10 +38,16 @@ router.post('/', protect, async (req, res) => {
       return res.status(409).json({ message: "You have already registered for this drive" });
     }
 
-    // 2. Check eligibility (CGPA, Branch, Backlogs)
-    const eligibility = checkEligibility(req.user, drive);
+    // 2. Check eligibility (CGPA, Branch, Backlogs) via Spring Boot service with local fallback
+    const eligibility = await eligibilityClient.checkEligibility(req.user, drive, {
+      studentId: String(req.user._id),
+      driveId: String(drive._id),
+    });
     if (!eligibility.eligible) {
-      return res.status(400).json({ message: eligibility.reason });
+      return res.status(400).json({
+        message: eligibility.reason,
+        reasons: eligibility.reasons,
+      });
     }
 
     // 3. Check seat availability
