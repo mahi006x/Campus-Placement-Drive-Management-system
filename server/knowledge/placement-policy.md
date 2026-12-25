@@ -27,8 +27,11 @@ This document describes the placement rules enforced by the Campus Placement Dri
 - Placement drives (company name, role, package in LPA, eligible branches, minimum CGPA, maximum backlogs, drive date, description, and available seats) are created, updated, and deleted by placement admins only.
 - Students can view all drives, check their own eligibility, and view their own registrations. Students cannot view other students' profiles, grades, or registrations.
 
-## College-specific rules: TO BE FILLED BY THE PLACEMENT CELL
-- Dream / super-dream offer policy: _TO BE FILLED BY THE PLACEMENT CELL_
-- Number of offers allowed per student: _TO BE FILLED BY THE PLACEMENT CELL_
-- Attendance and dress-code requirements for drives: _TO BE FILLED BY THE PLACEMENT CELL_
-- Pre-placement talk and withdrawal deadlines: _TO BE FILLED BY THE PLACEMENT CELL_
+## Sample college rules (demonstration only)
+These rules are examples for this demo application and are not the official policy of any college.
+
+- Dream / super-dream offer policy: A student who receives a dream offer (package above 10 LPA) may still apply to other dream drives, but not to regular drives.
+- Number of offers allowed per student: A student may hold at most one regular offer. After a regular offer, the student may only apply to dream drives.
+- Attendance and dress-code requirements for drives: Students must report at least 30 minutes before the scheduled drive time. The dress code is formal attire. Students must carry their ID card and a copy of their resume.
+- Pre-placement talk and withdrawal deadlines: Attendance at the pre-placement talk is mandatory for registered students. A student who wants to withdraw from a drive must inform the placement cell at least 24 hours before the drive date.
+- Questions about a specific drive or an exception to these rules should be sent to the placement coordinator.
