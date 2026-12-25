@@ -1,6 +1,6 @@
 const Drive = require('../models/Drive');
 const llm = require('./llm');
-const { retrieveChunks } = require('./retrieve');
+const retrieve = require('./retrieve');
 const eligibilityClient = require('./eligibilityClient');
 
 const REFUSAL_MESSAGE = "I don't have that information in the placement data I can see. Please contact your placement coordinator.";
@@ -23,7 +23,7 @@ async function answerQuestion(question, { user } = {}) {
   const topK = Number(process.env.TOP_K ?? 5);
 
   const queryEmbedding = await llm.embed(question);
-  const rawChunks = await retrieveChunks(queryEmbedding, { topK });
+  const rawChunks = await retrieve.retrieveChunks(queryEmbedding, { topK });
 
   const relevantChunks = rawChunks.filter((chunk) => (chunk.score || 0) >= minScore);
   if (relevantChunks.length === 0) {

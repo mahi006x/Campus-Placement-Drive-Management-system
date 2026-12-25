@@ -1,0 +1,119 @@
+services:
+  mongo:
+    image: mongodb/mongodb-atlas-local:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: eligibility_audit
+      MYSQL_USER: ${MYSQL_USER:-eligibility}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-eligibility_dev_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_pass}
+    ports:
+      - "${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  eligibility:
+    build:
+      context: ./eligibility-service
+    environment:
+      SERVER_PORT: 8081
+      DB_URL: jdbc:mysql://mysql:3306/eligibility_audit?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USER: ${MYSQL_USER:-eligibility}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-eligibility_dev_pass}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-compose-internal-key}
+    ports:
+      - "8081:8081"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 45s
+
+  server:
+    build:
+      context: ./server
+    environment:
+      PORT: 5000
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/campus_placement_e2e?directConnection=true}
+      JWT_SECRET: ${JWT_SECRET:-compose-dev-jwt-secret}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      ELIGIBILITY_SERVICE_URL: http://eligibility:8081
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-compose-internal-key}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      EMBED_MODEL: ${EMBED_MODEL:-}
+      CHAT_MODEL: ${CHAT_MODEL:-}
+      EMBED_DIMENSIONS: ${EMBED_DIMENSIONS:-}
+      VECTOR_INDEX_NAME: ${VECTOR_INDEX_NAME:-chunk_vector_index}
+      MIN_SCORE: ${MIN_SCORE:-0.55}
+      TOP_K: ${TOP_K:-5}
+    ports:
+      - "${SERVER_PORT:-5000}:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      eligibility:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000/api}
+    ports:
+      - "${CLIENT_PORT:-5173}:80"
+    depends_on:
+      server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # One-shot seed runner (never runs automatically; invoke with: docker compose --profile seed run --rm seed)
+  # ALLOW_SEED=true is scoped ONLY to this service because the compose hostname is "mongo", not "localhost".
+  seed:
+    build:
+      context: ./server
+    profiles: ["seed"]
+    environment:
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/campus_placement_e2e?directConnection=true}
+      ALLOW_SEED: "true"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    command: ["node", "scripts/seed.js"]
+
+volumes:
+  mongo_data:
+  mysql_data:
