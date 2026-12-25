@@ -13,6 +13,7 @@ const DriveDetails = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [registerError, setRegisterError] = useState('');
+  const [registerReasons, setRegisterReasons] = useState([]);
   const [success, setSuccess] = useState(false);
 
   const fetchDetails = async () => {
@@ -47,6 +48,7 @@ const DriveDetails = () => {
   const handleRegister = async () => {
     try {
       setRegisterError('');
+      setRegisterReasons([]);
       setSuccess(false);
       
       const response = await axios.post(`${import.meta.env.VITE_API_URL}/registrations`, {
@@ -61,6 +63,7 @@ const DriveDetails = () => {
       }
     } catch (err) {
       setRegisterError(err.response?.data?.message || 'Failed to submit registration');
+      setRegisterReasons(Array.isArray(err.response?.data?.reasons) ? err.response.data.reasons : []);
     }
   };
 
@@ -282,9 +285,18 @@ const DriveDetails = () => {
               </p>
             )}
             {registerError && (
-              <p className="text-red-650 font-bold text-sm">
-                Error: {registerError}
-              </p>
+              <div>
+                <p className="text-red-650 font-bold text-sm">
+                  Error: {registerError}
+                </p>
+                {registerReasons.length > 1 && (
+                  <ul className="list-disc pl-5 mt-1 text-xs text-red-600 space-y-0.5 font-medium">
+                    {registerReasons.map((reasonText, idx) => (
+                      <li key={idx}>{reasonText}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             )}
           </div>
 
