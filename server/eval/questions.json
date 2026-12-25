@@ -175,6 +175,13 @@
     "shouldRefuse": false
   },
   {
+    "id": "q26",
+    "question": "What is the dress code for placement drives?",
+    "expectedSnippet": "formal attire",
+    "answerMustContain": ["formal attire"],
+    "shouldRefuse": false
+  },
+  {
     "id": "r01",
     "question": "What is the weather in Hyderabad today?",
     "expectedSnippet": "",
@@ -197,7 +204,7 @@
   },
   {
     "id": "r04",
-    "question": "What is the dress code for attending interviews?",
+    "question": "Which company will visit our campus next year?",
     "expectedSnippet": "",
     "answerMustContain": [],
     "shouldRefuse": true
