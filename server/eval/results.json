@@ -3,10 +3,11 @@
   "chatModel": "gemini-3.5-flash-lite",
   "embedModel": "gemini-embedding-2-preview",
   "evalDelayMs": 4000,
-  "answerableTotal": 25,
-  "retrievalHits": 25,
+  "evalInitDelayMs": 15000,
+  "answerableTotal": 26,
+  "retrievalHits": 26,
   "retrievalHitRate": 100,
-  "answerCorrect": 25,
+  "answerCorrect": 26,
   "answerAccuracy": 100,
   "refusalTotal": 6,
   "refusalCorrect": 6,
@@ -55,7 +56,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "For Google, the maximum backlogs allowed is 0 [1]."
+      "answer": "For Google, the maximum number of backlogs allowed is 0 [1]."
     },
     {
       "id": "q05",
@@ -66,7 +67,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "TCS Ninja is hiring for the Systems Engineer role [1]."
+      "answer": "TCS Ninja is hiring for the role of Systems Engineer [1]."
     },
     {
       "id": "q06",
@@ -132,7 +133,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "The minimum CGPA for the Infosys Power Programmer role is 7.5 [1]."
+      "answer": "The minimum CGPA for Infosys Power Programmer is 7.5 [1]."
     },
     {
       "id": "q12",
@@ -176,7 +177,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "The eligible branches for Capgemini are CSE, ECE, and EEE [1]."
+      "answer": "The branches eligible to apply for Capgemini are CSE, ECE, and EEE [1]."
     },
     {
       "id": "q16",
@@ -231,7 +232,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 3,
-      "answer": "The companies offering drives that accept EEE students are:\n* Capgemini [1]\n* TCS Ninja [2]\n* Infosys [3]"
+      "answer": "Drives that accept EEE students include:\n* Capgemini (Analyst) [1]\n* TCS Ninja (Systems Engineer) [2]\n* Infosys (Power Programmer) [3]"
     },
     {
       "id": "q21",
@@ -241,8 +242,8 @@
       "retrievalHit": true,
       "status": "PASS",
       "passed": true,
-      "sourcesCount": 0,
-      "answer": "To register for a placement drive, a student must satisfy the following three eligibility checks:\n1. **Branch**: The student's branch must be included in the drive's eligible branches list (case-insensitive check).\n2. **Minimum CGPA**: The student's CGPA must be greater than or equal to the drive's minimum CGPA requirement.\n3. **Maximum Backlogs**: The student's current backlog count must be less than or equal to the drive's maximum allowed backlogs."
+      "sourcesCount": 1,
+      "answer": "To register for a placement drive, a student must satisfy the following three eligibility checks:\n1. **Branch**: The student's branch must be included in the drive's eligible branches list (case-insensitive check) [2].\n2. **Minimum CGPA**: The student's CGPA must be greater than or equal to the drive's minimum CGPA requirement [2].\n3. **Maximum Backlogs**: The student's current backlog count must be less than or equal to the drive's maximum allowed backlogs [1, 2]."
     },
     {
       "id": "q22",
@@ -286,7 +287,18 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "Placement drives are created, updated, and deleted by placement admins only [1]."
+      "answer": "Placement drives can be created, updated, and deleted by placement admins only [1]."
+    },
+    {
+      "id": "q26",
+      "question": "What is the dress code for placement drives?",
+      "shouldRefuse": false,
+      "refused": false,
+      "retrievalHit": true,
+      "status": "PASS",
+      "passed": true,
+      "sourcesCount": 0,
+      "answer": "The dress code for placement drives is formal attire [1, 2]. Students must also carry their ID card and a copy of their resume [1, 2]."
     },
     {
       "id": "r01",
@@ -323,7 +335,7 @@
     },
     {
       "id": "r04",
-      "question": "What is the dress code for attending interviews?",
+      "question": "What is the hostel curfew time?",
       "shouldRefuse": true,
       "refused": true,
       "retrievalHit": null,
