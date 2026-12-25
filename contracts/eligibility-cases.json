@@ -1,0 +1,138 @@
+[
+  {
+    "id": "p01_aarav_google_pass",
+    "student": { "branch": "CSE", "cgpa": 9.2, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p02_exact_cgpa_boundary_pass",
+    "student": { "branch": "CSE", "cgpa": 8.5, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p03_exact_backlogs_boundary_pass",
+    "student": { "branch": "MECH", "cgpa": 6.5, "backlogs": 2 },
+    "drive": { "eligibleBranches": ["CSE", "ECE", "MECH", "EEE", "CIVIL"], "minCGPA": 6.0, "maxBacklogs": 2 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p04_branch_case_insensitive_pass",
+    "student": { "branch": "cse", "cgpa": 8.9, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p05_branch_whitespace_trimmed_pass",
+    "student": { "branch": "  ece  ", "cgpa": 7.5, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE", " ECE "], "minCGPA": 7.0, "maxBacklogs": 1 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p06_branch_only_fail",
+    "student": { "branch": "MECH", "cgpa": 9.0, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": false, "reasonCodes": ["BRANCH_NOT_ELIGIBLE"] }
+  },
+  {
+    "id": "p07_cgpa_only_fail",
+    "student": { "branch": "ECE", "cgpa": 7.8, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": false, "reasonCodes": ["CGPA_BELOW_MIN"] }
+  },
+  {
+    "id": "p08_backlogs_only_fail",
+    "student": { "branch": "ECE", "cgpa": 7.8, "backlogs": 1 },
+    "drive": { "eligibleBranches": ["CSE", "ECE", "EEE"], "minCGPA": 7.5, "maxBacklogs": 0 },
+    "expected": { "eligible": false, "reasonCodes": ["BACKLOGS_EXCEED"] }
+  },
+  {
+    "id": "p09_branch_and_cgpa_fail",
+    "student": { "branch": "CIVIL", "cgpa": 5.8, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 7.0, "maxBacklogs": 1 },
+    "expected": { "eligible": false, "reasonCodes": ["BRANCH_NOT_ELIGIBLE", "CGPA_BELOW_MIN"] }
+  },
+  {
+    "id": "p10_branch_and_backlogs_fail",
+    "student": { "branch": "MECH", "cgpa": 8.8, "backlogs": 2 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": false, "reasonCodes": ["BRANCH_NOT_ELIGIBLE", "BACKLOGS_EXCEED"] }
+  },
+  {
+    "id": "p11_cgpa_and_backlogs_fail",
+    "student": { "branch": "ECE", "cgpa": 7.8, "backlogs": 1 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": false, "reasonCodes": ["CGPA_BELOW_MIN", "BACKLOGS_EXCEED"] }
+  },
+  {
+    "id": "p12_kabir_google_all_three_fail",
+    "student": { "branch": "CIVIL", "cgpa": 5.8, "backlogs": 3 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": false, "reasonCodes": ["BRANCH_NOT_ELIGIBLE", "CGPA_BELOW_MIN", "BACKLOGS_EXCEED"] }
+  },
+  {
+    "id": "p13_kabir_tcs_ninja_cgpa_and_backlogs",
+    "student": { "branch": "CIVIL", "cgpa": 5.8, "backlogs": 3 },
+    "drive": { "eligibleBranches": ["CSE", "ECE", "MECH", "EEE", "CIVIL"], "minCGPA": 6.0, "maxBacklogs": 2 },
+    "expected": { "eligible": false, "reasonCodes": ["CGPA_BELOW_MIN", "BACKLOGS_EXCEED"] }
+  },
+  {
+    "id": "p14_rohan_tcs_ninja_pass",
+    "student": { "branch": "MECH", "cgpa": 6.5, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE", "ECE", "MECH", "EEE", "CIVIL"], "minCGPA": 6.0, "maxBacklogs": 2 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p15_zero_cgpa_requirement_pass",
+    "student": { "branch": "EEE", "cgpa": 0.0, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["EEE"], "minCGPA": 0.0, "maxBacklogs": 0 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p16_ten_cgpa_pass",
+    "student": { "branch": "CSE", "cgpa": 10.0, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE"], "minCGPA": 10.0, "maxBacklogs": 0 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p17_cgpa_just_below_by_0_01",
+    "student": { "branch": "CSE", "cgpa": 8.49, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": false, "reasonCodes": ["CGPA_BELOW_MIN"] }
+  },
+  {
+    "id": "p18_backlogs_just_above_by_1",
+    "student": { "branch": "CSE", "cgpa": 8.5, "backlogs": 1 },
+    "drive": { "eligibleBranches": ["CSE"], "minCGPA": 8.5, "maxBacklogs": 0 },
+    "expected": { "eligible": false, "reasonCodes": ["BACKLOGS_EXCEED"] }
+  },
+  {
+    "id": "p19_three_decimal_rounding_8_125",
+    "student": { "branch": "CSE", "cgpa": 7.125, "backlogs": 0 },
+    "drive": { "eligibleBranches": ["CSE"], "minCGPA": 8.125, "maxBacklogs": 0 },
+    "expected": {
+      "eligible": false,
+      "reasonCodes": ["CGPA_BELOW_MIN"],
+      "expectedMessages": ["CGPA is below the minimum requirement. Required: 8.13, Your CGPA: 7.13"]
+    }
+  },
+  {
+    "id": "p20_ananya_wipro_turbo_pass",
+    "student": { "branch": "ECE", "cgpa": 7.8, "backlogs": 1 },
+    "drive": { "eligibleBranches": ["CSE", "ECE"], "minCGPA": 7.0, "maxBacklogs": 1 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p21_ananya_capgemini_pass",
+    "student": { "branch": "ECE", "cgpa": 7.8, "backlogs": 1 },
+    "drive": { "eligibleBranches": ["CSE", "ECE", "EEE"], "minCGPA": 6.5, "maxBacklogs": 1 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  },
+  {
+    "id": "p22_high_backlog_allowance_pass",
+    "student": { "branch": "CIVIL", "cgpa": 6.0, "backlogs": 5 },
+    "drive": { "eligibleBranches": ["CIVIL"], "minCGPA": 5.5, "maxBacklogs": 5 },
+    "expected": { "eligible": true, "reasonCodes": [] }
+  }
+]
