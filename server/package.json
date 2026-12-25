@@ -30,6 +30,18 @@
   },
   "devDependencies": {
     "jest": "^30.5.2",
-    "nodemon": "^3.1.0"
+    "mongodb-memory-server": "^12.1.0",
+    "nodemon": "^3.1.0",
+    "supertest": "^7.3.2"
+  },
+  "jest": {
+    "coverageThreshold": {
+      "global": {
+        "statements": 60,
+        "branches": 47,
+        "functions": 57,
+        "lines": 61
+      }
+    }
   }
 }
