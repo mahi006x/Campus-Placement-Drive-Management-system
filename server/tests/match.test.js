@@ -75,4 +75,24 @@ describe('utils/match', () => {
     expect(res.matchedSkills).toEqual(['react']);
     expect(res.missingSkills).toEqual(['node']);
   });
+
+  test('matches parenthetical and OOP long phrases against short required skills', () => {
+    const drive = { requiredSkills: ['oop', 'aws'] };
+    const res = computeMatch(
+      ['Object-Oriented Programming (OOP)', 'Amazon Web Services (AWS)'],
+      null,
+      drive,
+      null
+    );
+    expect(res.matchPercent).toBe(100);
+    expect(res.matchedSkills).toEqual(['oop', 'aws']);
+    expect(res.missingSkills).toEqual([]);
+  });
+
+  test('matches outer name from parenthetical skill phrase', () => {
+    const drive = { requiredSkills: ['version control'] };
+    const res = computeMatch(['Version Control (Git)'], null, drive, null);
+    expect(res.matchPercent).toBe(100);
+    expect(res.matchedSkills).toEqual(['version control']);
+  });
 });

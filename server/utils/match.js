@@ -1,4 +1,4 @@
-const { normalizeSkills } = require('./skills');
+const { normalizeSkills, expandSkillVariants } = require('./skills');
 
 // Weighting constants for hybrid skill + semantic scoring.
 // Skill overlap carries more weight (60%) because explicit required technologies
@@ -66,14 +66,23 @@ function scaleCosineSimilarity(rawCosine) {
  */
 function computeMatch(studentSkills, studentEmbedding, drive, driveEmbedding) {
   const normStudentSkills = normalizeSkills(studentSkills || []);
-  const studentSet = new Set(normStudentSkills);
+  const studentSet = new Set();
+  for (const rawSkill of studentSkills || []) {
+    for (const variant of expandSkillVariants(rawSkill)) {
+      studentSet.add(variant);
+    }
+  }
+  for (const skill of normStudentSkills) {
+    studentSet.add(skill);
+  }
   const normRequiredSkills = normalizeSkills((drive && drive.requiredSkills) || [], 15);
 
   const matchedSkills = [];
   const missingSkills = [];
 
   for (const skill of normRequiredSkills) {
-    if (studentSet.has(skill)) {
+    const isMatched = expandSkillVariants(skill).some((variant) => studentSet.has(variant));
+    if (isMatched) {
       matchedSkills.push(skill);
     } else {
       missingSkills.push(skill);

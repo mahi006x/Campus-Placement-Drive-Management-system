@@ -31,6 +31,12 @@ const SKILL_ALIASES = {
   'data structures and algorithms': 'data structures & algorithms',
   ml: 'machine learning',
   ai: 'artificial intelligence',
+  oop: 'oop',
+  oops: 'oop',
+  'object-oriented programming': 'oop',
+  'object oriented programming': 'oop',
+  'object-oriented programming (oop)': 'oop',
+  'object oriented programming (oop)': 'oop',
   'rest api': 'rest apis',
   restful: 'rest apis',
   'rest apis': 'rest apis',
@@ -83,9 +89,36 @@ function normalizeSkills(list, max = DEFAULT_MAX_SKILLS) {
   return result;
 }
 
+/**
+ * Return normalized matching variants for a skill, including parenthetical
+ * parts so "foo (bar)" can also match "foo" or "bar" during comparison.
+ * @param {string} raw
+ * @returns {string[]}
+ */
+function expandSkillVariants(raw) {
+  if (typeof raw !== 'string') return [];
+  const cleaned = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!cleaned) return [];
+
+  const variants = new Set();
+  const base = normalizeSkill(cleaned);
+  if (base) variants.add(base);
+
+  const parenMatch = /^([^()]+?)\s*\(([^()]+?)\)\s*$/.exec(cleaned);
+  if (parenMatch) {
+    const outer = normalizeSkill(parenMatch[1]);
+    const inner = normalizeSkill(parenMatch[2]);
+    if (outer) variants.add(outer);
+    if (inner) variants.add(inner);
+  }
+
+  return [...variants];
+}
+
 module.exports = {
   SKILL_ALIASES,
   MAX_SKILL_LENGTH,
   normalizeSkill,
   normalizeSkills,
+  expandSkillVariants,
 };

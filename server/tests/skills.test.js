@@ -1,4 +1,4 @@
-const { normalizeSkill, normalizeSkills } = require('../utils/skills');
+const { normalizeSkill, normalizeSkills, expandSkillVariants } = require('../utils/skills');
 
 describe('utils/skills', () => {
   test('normalizes whitespace, case, and known aliases', () => {
@@ -9,6 +9,8 @@ describe('utils/skills', () => {
     expect(normalizeSkill('Mongo')).toBe('mongodb');
     expect(normalizeSkill('Postgres')).toBe('postgresql');
     expect(normalizeSkill('CPP')).toBe('c++');
+    expect(normalizeSkill('Object-Oriented Programming (OOP)')).toBe('oop');
+    expect(normalizeSkill('object oriented programming')).toBe('oop');
   });
 
   test('ignores non-strings and empty values', () => {
@@ -27,5 +29,14 @@ describe('utils/skills', () => {
     const many = Array.from({ length: 25 }, (_, i) => `skill-${i}`);
     expect(normalizeSkills(many, 15)).toHaveLength(15);
     expect(normalizeSkills(many)).toHaveLength(25);
+  });
+
+  test('expandSkillVariants extracts parenthetical outer and inner skills', () => {
+    expect(expandSkillVariants('Amazon Web Services (AWS)')).toEqual(
+      expect.arrayContaining(['amazon web services (aws)', 'amazon web services', 'aws'])
+    );
+    expect(expandSkillVariants('Object-Oriented Programming (OOP)')).toEqual(['oop']);
+    expect(expandSkillVariants('react')).toEqual(['react']);
+    expect(expandSkillVariants('')).toEqual([]);
   });
 });
