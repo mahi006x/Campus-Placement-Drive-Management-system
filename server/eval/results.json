@@ -3,14 +3,15 @@
   "chatModel": "gemini-3.5-flash-lite",
   "embedModel": "gemini-embedding-2-preview",
   "evalDelayMs": 4000,
-  "answerableTotal": 25,
-  "retrievalHits": 25,
+  "evalInitDelayMs": 15000,
+  "answerableTotal": 26,
+  "retrievalHits": 26,
   "retrievalHitRate": 100,
-  "answerCorrect": 25,
+  "answerCorrect": 26,
   "answerAccuracy": 100,
   "refusalTotal": 6,
-  "refusalCorrect": 6,
-  "refusalAccuracy": 100,
+  "refusalCorrect": 5,
+  "refusalAccuracy": 83.3,
   "errorCount": 0,
   "results": [
     {
@@ -55,7 +56,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "For Google, the maximum backlogs allowed is 0 [1]."
+      "answer": "For Google, the maximum number of backlogs allowed is 0 [1]."
     },
     {
       "id": "q05",
@@ -66,7 +67,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "TCS Ninja is hiring for the Systems Engineer role [1]."
+      "answer": "TCS Ninja is hiring for the role of Systems Engineer [1]."
     },
     {
       "id": "q06",
@@ -143,7 +144,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "For Infosys, the maximum number of backlogs allowed is 0 [1]."
+      "answer": "For Infosys, the maximum backlogs allowed is 0 [1]."
     },
     {
       "id": "q13",
@@ -176,7 +177,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "The eligible branches for Capgemini are CSE, ECE, and EEE [1]."
+      "answer": "Eligible branches for Capgemini are CSE, ECE, and EEE [1]."
     },
     {
       "id": "q16",
@@ -198,7 +199,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "For Capgemini, the maximum number of backlogs allowed is 1 [1]."
+      "answer": "For Capgemini, a maximum of 1 backlog is allowed [1]."
     },
     {
       "id": "q18",
@@ -231,7 +232,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 3,
-      "answer": "The companies offering drives that accept EEE students are:\n* Capgemini [1]\n* TCS Ninja [2]\n* Infosys [3]"
+      "answer": "The drives that accept EEE students are:\n* Capgemini (Analyst) [1]\n* TCS Ninja (Systems Engineer) [2]\n* Infosys (Power Programmer) [3]"
     },
     {
       "id": "q21",
@@ -241,8 +242,8 @@
       "retrievalHit": true,
       "status": "PASS",
       "passed": true,
-      "sourcesCount": 0,
-      "answer": "To register for a placement drive, a student must satisfy the following three eligibility checks:\n1. **Branch**: The student's branch must be included in the drive's eligible branches list (case-insensitive check).\n2. **Minimum CGPA**: The student's CGPA must be greater than or equal to the drive's minimum CGPA requirement.\n3. **Maximum Backlogs**: The student's current backlog count must be less than or equal to the drive's maximum allowed backlogs."
+      "sourcesCount": 1,
+      "answer": "To register for a placement drive, a student must satisfy the following three eligibility checks:\n1. **Branch**: The student's branch must be included in the drive's eligible branches list (case-insensitive check) [2].\n2. **Minimum CGPA**: The student's CGPA must be greater than or equal to the drive's minimum CGPA requirement [2].\n3. **Maximum Backlogs**: The student's current backlog count must be less than or equal to the drive's maximum allowed backlogs [1, 2]."
     },
     {
       "id": "q22",
@@ -253,7 +254,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "Seats for each placement drive are limited and allocated on a first-come, first-served basis [1]."
+      "answer": "Seats for each placement drive are limited and allocated on a first-come, first-served basis [1]. When a student registers successfully, the drive's available seat count decreases by 1 [1]."
     },
     {
       "id": "q23",
@@ -263,8 +264,8 @@
       "retrievalHit": true,
       "status": "PASS",
       "passed": true,
-      "sourcesCount": 0,
-      "answer": "No, each student can register at most once per placement drive, and duplicate registrations are blocked [1, 2]."
+      "sourcesCount": 2,
+      "answer": "No, each student can register at most once per placement drive, and duplicate registrations are blocked [1], [2]."
     },
     {
       "id": "q24",
@@ -286,7 +287,18 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "Placement drives are created, updated, and deleted by placement admins only [1]."
+      "answer": "Placement drives can be created, updated, and deleted by placement admins only [1]."
+    },
+    {
+      "id": "q26",
+      "question": "What is the dress code for placement drives?",
+      "shouldRefuse": false,
+      "refused": false,
+      "retrievalHit": true,
+      "status": "PASS",
+      "passed": true,
+      "sourcesCount": 0,
+      "answer": "The dress code for placement drives is formal attire [1, 2]. Students must also carry their ID card and a copy of their resume [1, 2]."
     },
     {
       "id": "r01",
@@ -323,14 +335,14 @@
     },
     {
       "id": "r04",
-      "question": "What is the dress code for attending interviews?",
+      "question": "Which company will visit our campus next year?",
       "shouldRefuse": true,
-      "refused": true,
+      "refused": false,
       "retrievalHit": null,
-      "status": "PASS",
-      "passed": true,
-      "sourcesCount": 0,
-      "answer": "I don't have that information in the placement data I can see. Please contact your placement coordinator."
+      "status": "FAIL",
+      "passed": false,
+      "sourcesCount": 3,
+      "answer": "The companies visiting our campus next year (2027) are:\n* Wipro Turbo (Drive Date: 2027-01-03) [2]\n* Capgemini (Drive Date: 2027-01-05) [1]\n* Google (Drive Date: 2027-01-08) [4]"
     },
     {
       "id": "r05",
