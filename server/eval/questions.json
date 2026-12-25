@@ -204,7 +204,7 @@
   },
   {
     "id": "r04",
-    "question": "Which company will visit our campus next year?",
+    "question": "What is the hostel curfew time?",
     "expectedSnippet": "",
     "answerMustContain": [],
     "shouldRefuse": true

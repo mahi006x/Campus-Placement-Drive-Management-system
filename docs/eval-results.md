@@ -1,6 +1,9 @@
 # AI Assistant Evaluation Results
 
-> **Note (2026-12-25):** The evaluation question set changed on `2026-12-25` because `server/knowledge/placement-policy.md` gained sample college rules (`r04` was replaced and `q26` was added, changing the denominators to 26 answerable and 6 refusal questions). Older results used the previous 25/6 set.
+> **Note (2026-12-25):** The evaluation question set changed on `2026-12-25` (now 26 answerable, 6 refusal). `q26` was added for the new sample dress-code rule in `server/knowledge/placement-policy.md`, and `r04` was replaced **twice**:
+> 1. Replaced `"What is the dress code for attending interviews?"` with `"Which company will visit our campus next year?"` because the new sample policy rules answered the dress-code question.
+> 2. Replaced `"Which company will visit our campus next year?"` with `"What is the hostel curfew time?"` because from `2026-12-25` the seeded January 2027 drive dates genuinely fell in "next year", so the assistant accurately answered it instead of refusing.
+> Older results used the previous 25/6 set.
 
 - **Date:** 2026-12-25
 - **Chat model:** `gemini-3.5-flash-lite`
@@ -15,7 +18,7 @@
 | --- | --- |
 | Retrieval hit rate | 26/26 (100%) |
 | Answer accuracy | 26/26 (100%) |
-| Refusal accuracy | 5/6 (83.3%) |
+| Refusal accuracy | 6/6 (100%) |
 | Errors | 0 |
 
 ## Per-Question Results
@@ -51,6 +54,6 @@
 | r01 | refuse | — | yes | PASS | What is the weather in Hyderabad today? |
 | r02 | refuse | — | yes | PASS | What is Aarav Sharma's CGPA? |
 | r03 | refuse | — | yes | PASS | What salary package does Amazon offer in this campus drive? |
-| r04 | refuse | — | no | FAIL | Which company will visit our campus next year? |
+| r04 | refuse | — | yes | PASS | What is the hostel curfew time? |
 | r05 | refuse | — | yes | PASS | How many dream offers can one student accept? |
 | r06 | refuse | — | yes | PASS | Who won the cricket World Cup? |
