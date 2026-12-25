@@ -1,6 +1,6 @@
 # AI Assistant Evaluation Results
 
-- **Date:** 2026-12-24
+- **Date:** 2026-12-25
 - **Chat model:** `gemini-3.5-flash-lite`
 - **Embedding model:** `gemini-embedding-2-preview`
 - **Delay between questions:** `4000ms`

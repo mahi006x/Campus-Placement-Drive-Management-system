@@ -8,6 +8,7 @@ const { answerQuestion, REFUSAL_MESSAGE } = require('../services/assistant');
 dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
 const DEFAULT_EVAL_DELAY_MS = 4000;
+const DEFAULT_EVAL_INIT_DELAY_MS = 15000;
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -24,6 +25,10 @@ async function runEval() {
   const parsedDelay = rawDelay !== undefined && rawDelay !== '' ? Number(rawDelay) : DEFAULT_EVAL_DELAY_MS;
   const evalDelayMs = Number.isFinite(parsedDelay) && parsedDelay >= 0 ? parsedDelay : DEFAULT_EVAL_DELAY_MS;
 
+  const rawInitDelay = process.env.EVAL_INIT_DELAY_MS;
+  const parsedInitDelay = rawInitDelay !== undefined && rawInitDelay !== '' ? Number(rawInitDelay) : DEFAULT_EVAL_INIT_DELAY_MS;
+  const evalInitDelayMs = Number.isFinite(parsedInitDelay) && parsedInitDelay >= 0 ? parsedInitDelay : DEFAULT_EVAL_INIT_DELAY_MS;
+
   const questionsPath = path.join(__dirname, 'questions.json');
   const questions = JSON.parse(fs.readFileSync(questionsPath, 'utf8'));
 
@@ -38,6 +43,11 @@ async function runEval() {
   let errorCount = 0;
 
   try {
+    if (evalInitDelayMs > 0) {
+      console.log(`Waiting ${evalInitDelayMs}ms for vector index sync before first question...`);
+      await sleep(evalInitDelayMs);
+    }
+
     for (let i = 0; i < questions.length; i += 1) {
       const item = questions[i];
 
@@ -128,6 +138,7 @@ async function runEval() {
     chatModel: process.env.CHAT_MODEL || 'unknown',
     embedModel: process.env.EMBED_MODEL || 'unknown',
     evalDelayMs,
+    evalInitDelayMs,
     answerableTotal,
     retrievalHits,
     retrievalHitRate,
@@ -149,6 +160,7 @@ async function runEval() {
     `- **Chat model:** \`${summary.chatModel}\``,
     `- **Embedding model:** \`${summary.embedModel}\``,
     `- **Delay between questions:** \`${evalDelayMs}ms\``,
+    `- **Initial index sync wait:** \`${evalInitDelayMs}ms\``,
     '- **Required order before running:** `npm run seed`, then `npm run ingest`, then `npm run eval` (in `server/`)',
     '',
     '## Summary',

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "chatModel": "gemini-3.5-flash-lite",
   "embedModel": "gemini-embedding-2-preview",
   "evalDelayMs": 4000,
@@ -44,7 +44,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "The branches eligible for Google are CSE and ECE [1]."
+      "answer": "The eligible branches for Google are CSE and ECE [1]."
     },
     {
       "id": "q04",
@@ -132,7 +132,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "The minimum CGPA for Infosys Power Programmer is 7.5 [1]."
+      "answer": "The minimum CGPA for the Infosys Power Programmer role is 7.5 [1]."
     },
     {
       "id": "q12",
@@ -143,7 +143,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "For Infosys, the maximum backlogs allowed is 0 [1]."
+      "answer": "For Infosys, the maximum number of backlogs allowed is 0 [1]."
     },
     {
       "id": "q13",
@@ -176,7 +176,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "The branches eligible to apply for Capgemini are CSE, ECE, and EEE [1]."
+      "answer": "The eligible branches for Capgemini are CSE, ECE, and EEE [1]."
     },
     {
       "id": "q16",
@@ -198,7 +198,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "A maximum of 1 backlog is allowed for Capgemini [1]."
+      "answer": "For Capgemini, the maximum number of backlogs allowed is 1 [1]."
     },
     {
       "id": "q18",
@@ -231,7 +231,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 3,
-      "answer": "The drives that accept EEE students are:\n* Capgemini [1]\n* TCS Ninja [2]\n* Infosys [3]"
+      "answer": "The companies offering drives that accept EEE students are:\n* Capgemini [1]\n* TCS Ninja [2]\n* Infosys [3]"
     },
     {
       "id": "q21",
@@ -241,8 +241,8 @@
       "retrievalHit": true,
       "status": "PASS",
       "passed": true,
-      "sourcesCount": 1,
-      "answer": "To register for a placement drive, a student must satisfy the following three eligibility checks:\n1. **Branch**: The student's branch must be included in the drive's eligible branches list (case-insensitive check) [2].\n2. **Minimum CGPA**: The student's CGPA must be greater than or equal to the drive's minimum CGPA requirement [2].\n3. **Maximum Backlogs**: The student's current backlog count must be less than or equal to the drive's maximum allowed backlogs [1, 2]."
+      "sourcesCount": 0,
+      "answer": "To register for a placement drive, a student must satisfy the following three eligibility checks:\n1. **Branch**: The student's branch must be included in the drive's eligible branches list (case-insensitive check).\n2. **Minimum CGPA**: The student's CGPA must be greater than or equal to the drive's minimum CGPA requirement.\n3. **Maximum Backlogs**: The student's current backlog count must be less than or equal to the drive's maximum allowed backlogs."
     },
     {
       "id": "q22",
@@ -253,7 +253,7 @@
       "status": "PASS",
       "passed": true,
       "sourcesCount": 1,
-      "answer": "Seats for each placement drive are limited and allocated on a first-come, first-served basis [1]. When a student registers successfully, the available seat count decreases by 1 [1]."
+      "answer": "Seats for each placement drive are limited and allocated on a first-come, first-served basis [1]."
     },
     {
       "id": "q23",
